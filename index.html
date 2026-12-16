@@ -541,7 +541,7 @@ html.vt-route::view-transition-new(root){animation:vtIn .7s var(--ease) both}
         <div class="meta"><div><h3>The Origin</h3><p>An e-commerce admin panel that runs B2C and bulk orders from one place.</p></div><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
         <ul class="tags"><li>Client work</li><li>UI Design</li><li>Admin / SaaS</li></ul>
       </a>
-      <a class="card rv" href="#smytten" aria-label="Open the Smytten referral case study">
+      <a class="card rv" href="smytten/" aria-label="Open the Smytten referral case study">
         <div class="img"><img src="smytten/smytten-cover.jpg?v=202612161830" width="1440" height="1005" alt="Spin or Pick and Lock: Smytten referral redesign with four phone screens" loading="lazy"><span class="follow" aria-hidden="true">open case study</span></div>
         <div class="meta"><div><h3>Smytten</h3><p>A referral redesign where you spin or pick your reward before you invite, and it unlocks when your friend's first box arrives.</p></div><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
         <ul class="tags"><li>Design sprint</li><li>Mobile</li><li>Growth</li></ul>
@@ -960,29 +960,6 @@ html.vt-route::view-transition-new(root){animation:vtIn .7s var(--ease) both}
   /* ---------------- case studies ---------------- */
   // [id, nav label, file, height (images are 1920 wide; videos 1600x900), alt, isVideo]
   const PROJECTS = {
-    'smytten': {
-      name: 'Smytten', sub: 'Referral redesign · Design sprint', brand: '#449EFB', tint: '#E7F2FF',
-      sections: [
-        ['hero', 'Intro', 'smytten/smytten-hero.jpg?v=202612161800', 1727, 'Spin or Pick and Lock: title, role, timeline and key screens'],
-        ['glance', 'At a glance', 'smytten/smytten-glance.jpg?v=202612161800', 728, 'Choose, lock, share, unlock, with project numbers'],
-        ['intro', 'Smytten', 'smytten/smytten-intro.jpg?v=202612161800', 727, 'What Smytten is and the goal of the sprint'],
-        ['overview', 'Current experience', 'smytten/smytten-overview.jpg?v=202612161800', 1583, 'Current Account tab and Buzz Hub screens with four observations'],
-        ['voices', 'What users say', 'smytten/smytten-voices.jpg?v=202612161800', 1330, 'Summaries of public complaints about referral rewards'],
-        ['problem', 'Problem statement', 'smytten/smytten-problem.jpg?v=202612161800', 1081, 'The core problem and how might we question'],
-        ['stakes', 'Why it matters', 'smytten/smytten-stakes.jpg?v=202612161800', 1074, 'Why referrals matter for Smytten and for users'],
-        ['learned', "Why people don't share", 'smytten/smytten-learned.jpg?v=202612161800', 1120, "Four reasons people don't share"],
-        ['principles', 'Principles', 'smytten/smytten-principles.jpg?v=202612161800', 1079, 'Four design principles'],
-        ['d1', 'Choose first', 'smytten/smytten-d1.jpg?v=202612161800', 2336, 'Design decision 1: choose the reward before inviting'],
-        ['d2', 'Spin or pick', 'smytten/smytten-d2.jpg?v=202612161800', 1927, 'Design decision 2: spin the wheel or pick a free mini'],
-        ['d3', 'Unlock on delivery', 'smytten/smytten-d3.jpg?v=202612161800', 2203, 'Design decision 3: reward unlocks on delivery, with a tracker'],
-        ['friend', "Friend's side", 'smytten/smytten-friend.jpg?v=202612161800', 1810, 'The friend receives a gift card and extra minis'],
-        ['edge', 'Edge cases', 'smytten/smytten-edge.jpg?v=202612161800', 1857, 'Mini sold out, gentle nudge and your gifting'],
-        ['system', 'Design system', 'smytten/smytten-system.jpg?v=202612161800', 2013, 'Buttons, chips, search, product cards, status tags, colours and type'],
-        ['ai', 'Made with AI', 'smytten/smytten-ai.jpg?v=202612161800', 1363, 'AI-made visuals: offer card, wheel, gift card, gift box'],
-        ['measure', 'Impact', 'smytten/smytten-measure.jpg?v=202612161800', 1086, 'Metrics to measure success'],
-        ['reflect', 'Reflection', 'smytten/smytten-reflect.jpg?v=202612161800', 1108, 'What I would do differently, and thank you'],
-      ],
-    },
     'the-origin': {
       name: 'The Origin', sub: 'E-commerce admin · 2026', brand: '#181919', tint: '#EDEDEA',
       sections: [
