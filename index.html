@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -398,6 +398,15 @@ html.vt-route::view-transition-new(root){animation:vtIn .7s var(--ease) both}
 }
 .cs-end button:hover{background:var(--cs-brand)}
 
+
+/* works collage: two, one wide, two */
+@media (min-width:641px){
+  .card.wide{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:1fr auto;column-gap:clamp(16px,2.4vw,24px);row-gap:14px;padding:10px}
+  .card.wide .img{grid-row:1 / span 2;aspect-ratio:16/11}
+  .card.wide .meta{align-self:end;padding:0 14px 0 4px}
+  .card.wide .tags{align-self:start;padding:0 14px 10px 4px}
+  .card.wide .meta h3{font-size:clamp(26px,2.6vw,34px)}
+}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
 }
@@ -442,6 +451,14 @@ html.vt-route::view-transition-new(root){animation:vtIn .7s var(--ease) both}
   .nav-cv span{display:none}
   header .tennis{width:96px}
 }
+@media (max-width:640px){
+  .cards{grid-template-columns:minmax(0,1fr)}
+  .st{scale:.6}
+  .stage{padding-block:70px}
+  .s-vinyl{--x:60%!important}
+  .s-arrow{--x:46%!important;--y:-40%!important}
+  .s-reader{--x:64%!important}
+}
 @media (max-width:380px){
   header .tennis{width:80px}
   .chipnav a{padding:7px 6px;font-size:11px}
@@ -459,7 +476,7 @@ html.vt-route::view-transition-new(root){animation:vtIn .7s var(--ease) both}
   .scrollcue span{display:none}
 }
 </style>
-</head>
+<style>header .tennis{display:none!important}</style></head>
 <body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -536,7 +553,7 @@ html.vt-route::view-transition-new(root){animation:vtIn .7s var(--ease) both}
   <section class="sec wrap home-only" id="works">
     <h2 class="h2 rv">Works</h2>
     <div class="cards">
-      <a class="card rv" href="origin/" aria-label="Open The Origin case study">
+      <a class="card rv" href="https://www.behance.net/gallery/255249083/Origin-Admin-E-commerce-Dashboard-Case-Study" target="_blank" rel="noopener" aria-label="Open The Origin case study on Behance">
         <div class="img"><img src="cs/origin-cover.jpg?v=202611260654" width="1440" height="1005" alt="The Origin admin panel on a tilted laptop" loading="lazy"><span class="follow" aria-hidden="true">open case study</span></div>
         <div class="meta"><div><h3>The Origin</h3><p>An e-commerce admin panel that runs B2C and bulk orders from one place.</p></div><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
         <ul class="tags"><li>Client work</li><li>UI Design</li><li>Admin / SaaS</li></ul>
@@ -546,12 +563,12 @@ html.vt-route::view-transition-new(root){animation:vtIn .7s var(--ease) both}
         <div class="meta"><div><h3>Smytten</h3><p>A referral redesign where you spin or pick your reward before you invite, and it unlocks when your friend's first box arrives.</p></div><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
         <ul class="tags"><li>Design sprint</li><li>Mobile</li><li>Growth</li></ul>
       </a>
-      <a class="card rv" href="swaas/" aria-label="Open the Swaas case study">
+      <a class="card wide rv" href="swaas/" aria-label="Open the Swaas case study">
         <div class="img"><img src="swaas/swaas-cover.jpg?v=202612171630" width="1440" height="1005" alt="Swaas: a phone screen saying Sit upright and a watch asking Are you okay?" loading="lazy"><span class="follow" aria-hidden="true">open case study</span></div>
         <div class="meta"><div><h3>Swaas</h3><p>A breathing emergency app and watch companion that gets help in one tap and calls a backup caregiver when the first one doesn't answer.</p></div><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
         <ul class="tags"><li>Course project</li><li>Mobile + Watch</li><li>Health</li></ul>
       </a>
-      <a class="card rv" href="#kite" aria-label="Open the Kite case study">
+      <a class="card rv" href="https://www.behance.net/gallery/258903505/Kite-Job-Search-Companion-UIUX-Design" target="_blank" rel="noopener" aria-label="Open the Kite case study on Behance">
         <div class="img"><img src="kite/kite-cover.jpg?v=202611260654" width="1440" height="1005" alt="Kite wordmark with Browser Extension and Mobile Companion pills" loading="lazy"><span class="follow" aria-hidden="true">open case study</span></div>
         <div class="meta"><div><h3>Kite</h3><p>A browser extension and phone companion that keeps every job application in reach.</p></div><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
         <ul class="tags"><li>Product Design</li><li>Extension</li></ul>
@@ -698,7 +715,7 @@ html.vt-route::view-transition-new(root){animation:vtIn .7s var(--ease) both}
   let saved = null;
   try { saved = localStorage.getItem('yz-theme'); } catch (e) {}
   const sys = () => matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-  root.dataset.theme = saved || root.dataset.theme || sys();
+  root.dataset.theme = 'dark'; try { localStorage.removeItem('yz-theme'); } catch (e) {}
   const label = () => btn.setAttribute('aria-label', root.dataset.theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
   label();
 
@@ -726,7 +743,7 @@ html.vt-route::view-transition-new(root){animation:vtIn .7s var(--ease) both}
   const place = () => { tbx.style.transform = 'translateX(' + (side === 'R' ? DIST : 0) + 'px)'; btn.classList.toggle('on', side === 'R'); };
   place();
 
-  function setTheme(next) {
+  function setTheme(next) { return;
     const apply = () => { root.dataset.theme = next; label(); };
     try { localStorage.setItem('yz-theme', next); } catch (err) {}
     if (!document.startViewTransition || reduce) { apply(); return; }
