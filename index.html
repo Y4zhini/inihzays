@@ -546,12 +546,17 @@ html.vt-route::view-transition-new(root){animation:vtIn .7s var(--ease) both}
         <div class="meta"><div><h3>Smytten</h3><p>A referral redesign where you spin or pick your reward before you invite, and it unlocks when your friend's first box arrives.</p></div><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
         <ul class="tags"><li>Design sprint</li><li>Mobile</li><li>Growth</li></ul>
       </a>
+      <a class="card rv" href="swaas/" aria-label="Open the Swaas case study">
+        <div class="img"><img src="swaas/swaas-cover.jpg?v=202612171630" width="1440" height="1005" alt="Swaas: a phone screen saying Sit upright and a watch asking Are you okay?" loading="lazy"><span class="follow" aria-hidden="true">open case study</span></div>
+        <div class="meta"><div><h3>Swaas</h3><p>A breathing emergency app and watch companion that gets help in one tap and calls a backup caregiver when the first one doesn't answer.</p></div><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+        <ul class="tags"><li>Course project</li><li>Mobile + Watch</li><li>Health</li></ul>
+      </a>
       <a class="card rv" href="#kite" aria-label="Open the Kite case study">
         <div class="img"><img src="kite/kite-cover.jpg?v=202611260654" width="1440" height="1005" alt="Kite wordmark with Browser Extension and Mobile Companion pills" loading="lazy"><span class="follow" aria-hidden="true">open case study</span></div>
         <div class="meta"><div><h3>Kite</h3><p>A browser extension and phone companion that keeps every job application in reach.</p></div><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
         <ul class="tags"><li>Product Design</li><li>Extension</li></ul>
       </a>
-      <a class="card rv" href="#riot" aria-label="Open the Riot Games case study">
+      <a class="card rv" href="riot/" aria-label="Open the Riot Games case study">
         <div class="img"><img src="riot/riot-cover-square.jpg?v=202612161830" width="1440" height="1005" alt="Riot Games logo on black" loading="lazy"><span class="follow" aria-hidden="true">open case study</span></div>
         <div class="meta"><div><h3>Riot Games</h3><p>A concept mobile store for Valorant that shows your daily skins and tells you before a favourite one disappears.</p></div><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
         <ul class="tags"><li>Speculative design</li><li>Mobile</li><li>Gaming</li></ul>
@@ -1140,6 +1145,8 @@ html.vt-route::view-transition-new(root){animation:vtIn .7s var(--ease) both}
   function route() {
     const h = location.hash.slice(1);
     if (h === 'the-origin') { location.replace('origin/'); return; }
+    if (h === 'riot') { location.replace('riot/'); return; }
+    if (h === 'swaas') { location.replace('swaas/'); return; }
     const isProject = Object.prototype.hasOwnProperty.call(PROJECTS, h);
     if (isProject) openCS(h);
     else {
