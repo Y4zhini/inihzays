@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Portfolio stats</title>
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Poppins:wght@400;500;600&display=swap">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0B0B0A;--surface-1:#161715;--surface-2:#1E1F1C;--line:#262724;
+  --text-primary:#F4F4EF;--text-secondary:#A3A59E;--text-muted:#8A8C86;
+  --series-1:#338ced;--track:#22231F;
+  --display:"Bricolage Grotesque",system-ui,sans-serif;--body:"Poppins",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text-primary);font:400 14px/1.5 var(--body);-webkit-font-smoothing:antialiased;padding:0 clamp(16px,4vw,40px) 64px}
+button,input{font:inherit;color:inherit}
+.wrap{max-width:1120px;margin:0 auto}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:28px 0 24px}
+h1{font:700 clamp(26px,3.4vw,36px)/1.05 var(--display);letter-spacing:-.03em}
+h1 small{display:block;font:400 13px/1.5 var(--body);letter-spacing:0;color:var(--text-muted);margin-top:6px}
+.filters{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.seg{display:flex;padding:3px;border-radius:12px;background:var(--surface-1);box-shadow:inset 0 0 0 1px var(--line)}
+.seg button{border:0;background:none;padding:7px 12px;border-radius:9px;color:var(--text-secondary);cursor:pointer;font-size:13px}
+.seg button[aria-pressed="true"]{background:var(--surface-2);color:var(--text-primary)}
+.btn{border:0;background:var(--surface-1);box-shadow:inset 0 0 0 1px var(--line);padding:9px 14px;border-radius:12px;cursor:pointer;font-size:13px;color:var(--text-secondary)}
+.btn:hover{color:var(--text-primary)}
+.note{font-size:12.5px;color:var(--text-muted)}
+.grid{display:grid;gap:14px}
+.kpis{grid-template-columns:repeat(5,minmax(0,1fr))}
+.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{background:var(--surface-1);border-radius:18px;padding:20px 22px;box-shadow:inset 0 0 0 1px var(--line);min-width:0}
+.card h2{font:500 15px/1.3 var(--body);margin-bottom:4px}
+.card .sub{font-size:12.5px;color:var(--text-muted);margin-bottom:16px}
+.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.kpi .k{font-size:12.5px;color:var(--text-secondary)}
+.kpi .v{font:600 clamp(26px,3vw,34px)/1.1 var(--body);letter-spacing:-.02em;margin-top:8px}
+.kpi .s{font-size:12px;color:var(--text-muted);margin-top:4px}
+section{margin-top:14px}
+/* bar rows */
+.rows{display:grid;gap:12px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:4px 12px;align-items:center}
+.row .lab{font-size:13px;color:var(--text-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;grid-column:1 / -1}
+.row .track{height:10px;border-radius:0 4px 4px 0;background:var(--track);position:relative}
+.row .fill{position:absolute;left:0;top:0;bottom:0;border-radius:0 4px 4px 0;background:var(--series-1);min-width:2px}
+.row .num{font-size:13px;text-align:right;color:var(--text-primary)}
+.row .num small{color:var(--text-muted);font-size:12px;margin-left:4px}
+.empty{color:var(--text-muted);font-size:13px;padding:8px 0}
+/* column chart */
+.chart{position:relative;width:100%}
+.chart svg{display:block;width:100%;height:220px;overflow:visible}
+.chart .grid-line{stroke:var(--line);stroke-width:1}
+.chart .axis{fill:var(--text-muted);font-size:11px;font-family:var(--body)}
+.chart .col{fill:var(--series-1);pointer-events:none}
+.chart .hit{fill:transparent;cursor:default;outline:none}
+.chart .hit:hover+.col,.chart .hit:focus+.col{opacity:.8}
+.tip{position:absolute;pointer-events:none;background:var(--surface-2);box-shadow:0 0 0 1px var(--line),0 10px 30px -10px rgba(0,0,0,.6);border-radius:10px;padding:8px 10px;font-size:12px;white-space:nowrap;transform:translate(-50%,-100%);opacity:0;transition:opacity .12s}
+.tip b{display:block;font-size:14px;font-weight:600}
+.tip span{color:var(--text-secondary)}
+/* tables */
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{font-weight:500;color:var(--text-muted);text-align:left;padding:0 10px 10px 0;font-size:12px}
+td{padding:11px 10px 11px 0;border-top:1px solid var(--line);vertical-align:top;color:var(--text-secondary)}
+td:first-child{color:var(--text-primary)}
+th.r,td.r{text-align:right}
+.scroll-x{overflow-x:auto}
+.clicks{max-width:280px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tview{margin-top:14px}
+.login{max-width:420px;margin:12vh auto 0}
+.login form{display:flex;gap:8px;margin-top:16px}
+.login input{flex:1;background:var(--bg);border:0;box-shadow:inset 0 0 0 1px var(--line);border-radius:12px;padding:11px 14px;outline:none}
+.login input:focus{box-shadow:inset 0 0 0 1px var(--text-muted)}
+.err{color:#eb6263;font-size:13px;margin-top:10px}
+[hidden]{display:none!important}
+@media (max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.kpis .kpi:last-child{grid-column:1 / -1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="login" class="login card" hidden>
+    <h2>Portfolio stats</h2>
+    <p class="note" id="loginNote">Enter your dashboard password.</p>
+    <form id="loginForm"><input id="pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"><button class="btn" type="submit">Open</button></form>
+    <p class="err" id="loginErr" hidden></p>
+  </div>
+
+  <div id="app" hidden>
+    <header>
+      <h1>Portfolio stats<small id="updated">Loading…</small></h1>
+      <div class="filters">
+        <div class="seg" role="group" aria-label="Date range">
+          <button type="button" data-range="7">7 days</button>
+          <button type="button" data-range="30" aria-pressed="true">30 days</button>
+          <button type="button" data-range="0">All time</button>
+        </div>
+        <button class="btn" type="button" id="refresh">Refresh</button>
+      </div>
+    </header>
+
+    <div class="grid kpis" id="kpis"></div>
+
+    <section class="card">
+      <div class="card-head"><div><h2>Visitors per day</h2><p class="sub">Unique people each day</p></div><button class="btn" type="button" id="tToggle" aria-expanded="false">View as table</button></div>
+      <div class="chart" id="daily"><div class="tip" id="tip" role="status"></div></div>
+      <div class="tview scroll-x" id="dailyTable" hidden></div>
+    </section>
+
+    <section class="grid two">
+      <div class="card"><h2>How far people scroll on Home</h2><p class="sub">Share of Home visits that reached each depth</p><div class="rows" id="depth"></div></div>
+      <div class="card"><h2>What they saw on Home</h2><p class="sub">Share of Home visits that reached each part</p><div class="rows" id="sections"></div></div>
+    </section>
+
+    <section class="grid two">
+      <div class="card"><h2>Most clicked</h2><p class="sub">Links and buttons, all pages</p><div class="rows" id="clicks"></div></div>
+      <div class="card"><h2>Where visitors came from</h2><p class="sub">Visits by source</p><div class="rows" id="sources"></div></div>
+    </section>
+
+    <section class="card">
+      <h2>Pages</h2><p class="sub">Time is time actually spent looking at the page</p>
+      <div class="scroll-x" id="pages"></div>
+    </section>
+
+    <section class="card">
+      <h2>Recent visits</h2><p class="sub">Newest first, one row per visit</p>
+      <div class="scroll-x" id="recent"></div>
+      <button class="btn" type="button" id="more" style="margin-top:14px" hidden>Show more</button>
+    </section>
+
+    <p class="note" style="margin-top:18px" id="selfNote"></p>
+  </div>
+</div>
+
+<script>
+(() => {
+  const EP = 'https://script.google.com/macros/s/AKfycbwuTVKCutK1uqQrk6BZUNntySIGgP7eY7-NjYWIeXYB7cDzhFwQjcoE8ReAaH6jg9Xn/exec';
+  const $ = (id) => document.getElementById(id);
+  const h = (tag, attrs, kids) => {
+    const el = document.createElement(tag);
+    if (attrs) for (const k in attrs) { if (k === 'text') el.textContent = attrs[k]; else el.setAttribute(k, attrs[k]); }
+    (kids || []).forEach((c) => el.append(c));
+    return el;
+  };
+  const NS = 'http://www.w3.org/2000/svg';
+  const s = (tag, attrs) => { const el = document.createElementNS(NS, tag); for (const k in attrs) el.setAttribute(k, attrs[k]); return el; };
+
+  /* this device is never counted */
+  try { localStorage.setItem('yzt-off', '1'); } catch (e) {}
+  $('selfNote').textContent = 'Visits from this browser are not counted, because you opened this dashboard here.';
+
+  const PAGES = { home: 'Home', origin: 'The Origin', smytten: 'Smytten', swaas: 'Swaas', riot: 'Riot Games' };
+  const SECTIONS = [['top', 'Intro'], ['hello', 'Hello'], ['works', 'Works'], ['contact', 'Contact (footer)'], ['about-me', 'Opened the About page']];
+  const source = (r) => {
+    if (!r) return 'Direct or email';
+    const x = String(r).toLowerCase();
+    if (x.includes('linkedin') || x.includes('lnkd')) return 'LinkedIn';
+    if (x.includes('behance')) return 'Behance';
+    if (x.includes('google')) return 'Google';
+    if (x.includes('mail')) return 'Email';
+    if (x === 't.co' || x.includes('twitter') || x.includes('x.com')) return 'X';
+    if (x.includes('github')) return 'GitHub';
+    return r;
+  };
+  const dur = (sec) => { sec = Math.round(sec || 0); if (sec < 60) return sec + 's'; const m = Math.floor(sec / 60), r = sec % 60; return m + 'm' + (r ? ' ' + r + 's' : ''); };
+  const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
+  const dayKey = (t) => { const d = new Date(t); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+  const fmtDay = (k) => new Date(k + 'T00:00').toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
+  const fmtTime = (t) => new Date(t).toLocaleString(undefined, { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
+
+  let key = ''; try { key = localStorage.getItem('yzt-key') || ''; } catch (e) {}
+  let events = [], range = 30, shown = 15;
+
+  function showLogin(msg) {
+    $('app').hidden = true; $('login').hidden = false;
+    $('loginErr').hidden = !msg; $('loginErr').textContent = msg || '';
+    $('pw').focus();
+  }
+  $('loginForm').addEventListener('submit', (e) => {
+    e.preventDefault(); key = $('pw').value.trim();
+    try { localStorage.setItem('yzt-key', key); } catch (err) {}
+    load();
+  });
+
+  async function load() {
+    if (!/^https:\/\//.test(EP) && !/^http:\/\/localhost/.test(EP)) { $('loginNote').textContent = 'The tracker is not connected to a Google Sheet yet.'; showLogin(); $('loginForm').hidden = true; return; }
+    if (!key) return showLogin();
+    $('updated').textContent = 'Loading…';
+    try {
+      const res = await fetch(EP + '?key=' + encodeURIComponent(key));
+      const data = await res.json();
+      if (data.error) { try { localStorage.removeItem('yzt-key'); } catch (e) {} key = ''; return showLogin('That password did not work.'); }
+      const c = data.cols;
+      events = data.rows.map((r) => { const o = {}; c.forEach((k, i) => { o[k] = r[i]; }); o.t = +new Date(typeof o.t === 'number' ? o.t : o.t); o.value = o.value === '' ? '' : +o.value; return o; }).filter((e) => e.t);
+      $('login').hidden = true; $('app').hidden = false;
+      $('updated').textContent = 'Updated ' + new Date().toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }) + ' · ' + events.length + ' events stored';
+      render();
+    } catch (err) {
+      $('login').hidden = true; $('app').hidden = false;
+      $('updated').textContent = 'Could not load the data. Check your connection and press Refresh.';
+    }
+  }
+
+  document.querySelectorAll('[data-range]').forEach((b) => b.addEventListener('click', () => {
+    range = +b.dataset.range; shown = 15;
+    document.querySelectorAll('[data-range]').forEach((x) => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+    render();
+  }));
+  $('refresh').addEventListener('click', load);
+  $('more').addEventListener('click', () => { shown += 25; render(); });
+  $('tToggle').addEventListener('click', () => {
+    const t = $('dailyTable'), open = t.hidden; t.hidden = !open;
+    $('tToggle').setAttribute('aria-expanded', open); $('tToggle').textContent = open ? 'Hide table' : 'View as table';
+  });
+
+  function bars(el, items, total, opts) {
+    el.replaceChildren();
+    if (!items.length) { el.append(h('p', { class: 'empty', text: 'No data yet' })); return; }
+    const max = opts && opts.max != null ? opts.max : Math.max(...items.map((i) => i[1]));
+    items.forEach(([label, n]) => {
+      const w = max ? n / max * 100 : 0;
+      const fill = h('span', { class: 'fill' }); fill.style.width = w + '%';
+      const num = h('span', { class: 'num' }, [opts && opts.pct ? pct(n, total) + '%' : String(n)]);
+      if (opts && opts.pct) num.append(h('small', { text: n + '' }));
+      el.append(h('div', { class: 'row', role: 'img', 'aria-label': label + ': ' + (opts && opts.pct ? pct(n, total) + '% (' + n + ')' : n) }, [h('span', { class: 'lab', text: label, title: label }), h('span', { class: 'track' }, [fill]), num]));
+    });
+  }
+
+  function table(el, head, rows, right) {
+    const t = h('table');
+    t.append(h('thead', null, [h('tr', null, head.map((x, i) => h('th', { class: right && right.includes(i) ? 'r' : '', text: x })))]));
+    const tb = h('tbody');
+    rows.forEach((r) => tb.append(h('tr', null, r.map((x, i) => h('td', { class: right && right.includes(i) ? 'r' : '', text: String(x) })))));
+    t.append(tb); el.replaceChildren(t);
+  }
+
+  function render() {
+    const now = Date.now(), from = range ? now - range * 864e5 : 0;
+    const E = events.filter((e) => e.t >= from);
+    const sess = new Map();
+    E.forEach((e) => {
+      let v = sess.get(e.sid);
+      if (!v) { v = { sid: e.sid, vid: e.vid, t: e.t, device: e.device, ref: e.ref, pages: [], time: {}, depth: {}, sec: new Set(), clicks: [] }; sess.set(e.sid, v); }
+      v.t = Math.min(v.t, e.t);
+      if (e.ref && !v.ref) v.ref = e.ref;
+      if (e.type === 'view') v.pages.push(e.page);
+      if (e.type === 'leave') { v.time[e.page] = Math.max(v.time[e.page] || 0, +e.value || 0); }
+      if (e.type === 'scroll' || e.type === 'leave') { const d = parseInt(e.type === 'scroll' ? e.value : e.label, 10) || 0; v.depth[e.page] = Math.max(v.depth[e.page] || 0, d); }
+      if (e.type === 'section' && e.page === 'home') v.sec.add(e.label);
+      if (e.type === 'nav' && e.page === 'home' && e.label === '#about-me') v.sec.add('about-me');
+      if (e.type === 'click') v.clicks.push(e.label);
+    });
+    const S = [...sess.values()];
+    const visitors = new Set(S.map((v) => v.vid)).size;
+    const totals = S.map((v) => Object.values(v.time).reduce((a, b) => a + b, 0)).filter((x) => x > 0);
+    const avg = totals.length ? totals.reduce((a, b) => a + b, 0) / totals.length : 0;
+    const home = S.filter((v) => v.pages.includes('home'));
+    const reachedContact = home.filter((v) => v.sec.has('contact')).length;
+    const phones = S.filter((v) => v.device === 'phone' || v.device === 'tablet').length;
+
+    const kpi = (k, v, sub) => h('div', { class: 'card kpi' }, [h('div', { class: 'k', text: k }), h('div', { class: 'v', text: v }), h('div', { class: 's', text: sub })]);
+    $('kpis').replaceChildren(
+      kpi('Visitors', String(visitors), 'Unique people'),
+      kpi('Visits', String(S.length), E.filter((e) => e.type === 'view').length + ' page views'),
+      kpi('Avg time per visit', dur(avg), 'Active time on screen'),
+      kpi('Reached contact', pct(reachedContact, home.length) + '%', reachedContact + ' of ' + home.length + ' Home visits'),
+      kpi('On a phone or tablet', pct(phones, S.length) + '%', phones + ' of ' + S.length + ' visits')
+    );
+
+    /* daily */
+    const days = [];
+    const first = range ? new Date(now - (range - 1) * 864e5) : new Date(Math.min(now, ...E.map((e) => e.t)));
+    const start = new Date(first.getFullYear(), first.getMonth(), first.getDate());
+    for (let d = new Date(start); d <= new Date(now); d.setDate(d.getDate() + 1)) days.push(dayKey(d));
+    const perDay = new Map(days.map((d) => [d, new Set()]));
+    E.forEach((e) => { const k = dayKey(e.t); if (perDay.has(k)) perDay.get(k).add(e.vid); });
+    const daily = days.map((d) => [d, perDay.get(d).size]);
+    drawDaily(daily);
+    table($('dailyTable'), ['Day', 'Visitors'], daily.slice().reverse().map(([d, n]) => [fmtDay(d), n]), [1]);
+
+    /* depth + sections */
+    bars($('depth'), [25, 50, 75, 100].map((m) => [m === 100 ? 'All the way to the end' : m + '% down', home.filter((v) => (v.depth.home || 0) >= m).length]), home.length, { pct: true, max: home.length });
+    bars($('sections'), SECTIONS.map(([id, name]) => [name, home.filter((v) => v.sec.has(id)).length]), home.length, { pct: true, max: home.length });
+
+    /* clicks + sources */
+    const count = (arr) => { const m = new Map(); arr.forEach((x) => m.set(x, (m.get(x) || 0) + 1)); return [...m.entries()].sort((a, b) => b[1] - a[1]); };
+    bars($('clicks'), count(S.flatMap((v) => v.clicks).filter(Boolean)).slice(0, 10));
+    bars($('sources'), count(S.map((v) => source(v.ref))).slice(0, 8), S.length, { pct: true });
+
+    /* pages */
+    const prow = Object.keys(PAGES).map((p) => {
+      const vs = S.filter((v) => v.pages.includes(p));
+      const ts = vs.map((v) => v.time[p] || 0).filter((x) => x > 0);
+      const ds = vs.map((v) => v.depth[p] || 0);
+      return [PAGES[p], vs.length, ts.length ? dur(ts.reduce((a, b) => a + b, 0) / ts.length) : '–', ds.length ? Math.round(ds.reduce((a, b) => a + b, 0) / ds.length) + '%' : '–', ds.length ? pct(ds.filter((d) => d >= 100).length, ds.length) + '%' : '–'];
+    });
+    table($('pages'), ['Page', 'Visits', 'Avg time', 'Avg scroll', 'Read to the end'], prow, [1, 2, 3, 4]);
+
+    /* recent */
+    const sorted = S.sort((a, b) => b.t - a.t);
+    $('more').hidden = sorted.length <= shown;
+    const rec = sorted.slice(0, shown).map((v) => [
+      fmtTime(v.t), v.device || '–', source(v.ref),
+      [...new Set(v.pages)].map((p) => PAGES[p] || p).join(' → ') || '–',
+      dur(Object.values(v.time).reduce((a, b) => a + b, 0)),
+      v.pages.includes('home') ? (v.depth.home || 0) + '%' : '–',
+      v.clicks.length ? v.clicks.join(', ') : '–'
+    ]);
+    table($('recent'), ['When', 'Device', 'Source', 'Pages', 'Time', 'Home scroll', 'Clicked'], rec, [4, 5]);
+    $('recent').querySelectorAll('td:last-child').forEach((td) => { td.classList.add('clicks'); td.title = td.textContent; });
+    if (!rec.length) $('recent').replaceChildren(h('p', { class: 'empty', text: 'No visits in this range yet' }));
+  }
+
+  let lastDaily = [];
+  function drawDaily(data) {
+    lastDaily = data;
+    const box = $('daily'), tip = $('tip');
+    box.querySelector('svg') && box.querySelector('svg').remove();
+    const W = Math.max(280, box.clientWidth), H = 220, padL = 28, padB = 24, padT = 8;
+    const max = Math.max(1, ...data.map((d) => d[1]));
+    const step = max <= 4 ? 1 : Math.ceil(max / 4);
+    const top = Math.ceil(max / step) * step;
+    const svg = s('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Visitors per day column chart' });
+    const y = (v) => padT + (H - padT - padB) * (1 - v / top);
+    for (let v = 0; v <= top; v += step) {
+      svg.append(s('line', { class: 'grid-line', x1: padL, x2: W, y1: y(v), y2: y(v) }));
+      const t = s('text', { class: 'axis', x: padL - 8, y: y(v) + 4, 'text-anchor': 'end' }); t.textContent = v; svg.append(t);
+    }
+    const slot = (W - padL) / data.length, bw = Math.max(2, Math.min(24, slot - 2));
+    const every = Math.ceil(data.length / Math.max(2, Math.floor((W - padL) / 64)));
+    data.forEach(([d, n], i) => {
+      const x = padL + i * slot + (slot - bw) / 2, yy = y(n), hgt = H - padB - yy;
+      const hit = s('rect', { class: 'hit', x: padL + i * slot, y: padT, width: slot, height: H - padT - padB, tabindex: 0, 'aria-label': fmtDay(d) + ': ' + n + ' visitors' });
+      const r = 4;
+      const path = n > 0 ? s('path', { class: 'col', d: `M${x},${H - padB} V${yy + Math.min(r, hgt)} Q${x},${yy} ${x + Math.min(r, bw / 2)},${yy} H${x + bw - Math.min(r, bw / 2)} Q${x + bw},${yy} ${x + bw},${yy + Math.min(r, hgt)} V${H - padB} Z` }) : s('path', { class: 'col', d: '' });
+      const show = () => {
+        tip.replaceChildren(h('b', { text: n + (n === 1 ? ' visitor' : ' visitors') }), h('span', { text: fmtDay(d) }));
+        tip.style.left = (x + bw / 2) / W * 100 + '%'; tip.style.top = (Math.min(yy, H - padB) - 8) / H * 220 + 'px'; tip.style.opacity = 1;
+      };
+      const hide = () => { tip.style.opacity = 0; };
+      hit.addEventListener('pointerenter', show); hit.addEventListener('focus', show);
+      hit.addEventListener('pointerleave', hide); hit.addEventListener('blur', hide);
+      svg.append(hit, path);
+      if (i % every === 0 || i === data.length - 1 && data.length < 10) { const t = s('text', { class: 'axis', x: x + bw / 2, y: H - 6, 'text-anchor': 'middle' }); t.textContent = fmtDay(d); svg.append(t); }
+    });
+    box.prepend(svg);
+  }
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => lastDaily.length && drawDaily(lastDaily), 150); });
+
+  load();
+})();
+</script>
+</body>
+</html>

@@ -304,4 +304,4 @@ addEventListener('wheel',e=>{if(e.ctrlKey||e.defaultPrevented||Math.abs(e.deltaX
   if(!run){run=true;requestAnimationFrame(step);}},{passive:false});
 function step(){cur+=(target-cur)*.11;if(Math.abs(target-cur)<.5){cur=target;run=false;}scrollTo(0,cur);if(run)requestAnimationFrame(step);}
 addEventListener('keydown',()=>{run=false;});addEventListener('mousedown',()=>{run=false;});
-})();</script></body></html>
+})();</script><script src="../t.js" defer></script></body></html>
