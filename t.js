@@ -1,7 +1,7 @@
 /* Portfolio visit tracker: page views, time on page, scroll depth, sections reached, clicks.
    Sends anonymous events to your own Google Sheet. No names, no cookies, no third parties. */
 (() => {
-  const EP = 'https://script.google.com/macros/s/AKfycbwuTVKCutK1uqQrk6BZUNntySIGgP7eY7-NjYWIeXYB7cDzhFwQjcoE8ReAaH6jg9Xn/exec';
+  const EP = 'https://script.google.com/macros/s/AKfycbzyr94dR87QqUbaFwvMvf9yQ7PWEqrKmiD2LqIw0BsOZu3sLQhJpfeRYy4oxfavMkCPXw/exec';
   if (!/^https:\/\//.test(EP)) return;
   try { if (localStorage.getItem('yzt-off') === '1') return; } catch (e) {}
   if (navigator.webdriver && !window.YZT_TEST) return;
