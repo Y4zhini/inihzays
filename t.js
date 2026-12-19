@@ -27,11 +27,23 @@
   } catch (e) {}
   let tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
 
+  /* approximate city: asked once a day from GeoJS (free, no key); only city, region and
+     country are kept, never the IP address. Sent in the tz column as "Zone | City, Region, CC". */
+  let place = '';
+  try { const g = JSON.parse(localStorage.getItem('yzt-g') || 'null'); if (g && Date.now() - g.t < 864e5) place = g.p; } catch (e) {}
+  if (!place && window.fetch) {
+    fetch('https://get.geojs.io/v1/ip/geo.json').then((r) => r.json()).then((g) => {
+      place = [g.city, g.region, g.country_code].filter(Boolean).join(', ').slice(0, 80);
+      try { localStorage.setItem('yzt-g', JSON.stringify({ p: place, t: Date.now() })); } catch (e) {}
+    }).catch(() => {});
+  }
+
   const q = [];
   const push = (type, label, value) => q.push({ vid, sid, page, type, label: label || '', value: value == null ? '' : value, ref, device, w: innerWidth, tz, lang: navigator.language || '' });
   const flush = () => {
     if (!q.length) return;
-    const body = JSON.stringify(q.splice(0, q.length));
+    const where = place ? tz + ' | ' + place : tz;
+    const body = JSON.stringify(q.splice(0, q.length).map((e) => ({ ...e, tz: where })));
     let ok = false;
     try { ok = navigator.sendBeacon(EP, body); } catch (e) {}
     if (!ok) { try { fetch(EP, { method: 'POST', body, mode: 'no-cors', keepalive: true }); } catch (e) {} }

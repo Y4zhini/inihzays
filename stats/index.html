@@ -121,6 +121,11 @@ th.r,td.r{text-align:right}
       <div class="card"><h2>Where visitors came from</h2><p class="sub">Visits by source</p><div class="rows" id="sources"></div></div>
     </section>
 
+    <section class="grid two">
+      <div class="card"><h2>Cities</h2><p class="sub">Visits by city, approximate (based on the visitor's internet provider)</p><div class="rows" id="cities"></div></div>
+      <div class="card"><h2>Countries</h2><p class="sub">Visits by country</p><div class="rows" id="countries"></div></div>
+    </section>
+
     <section class="card">
       <h2>Pages</h2><p class="sub">Time is time actually spent looking at the page</p>
       <div class="scroll-x" id="pages"></div>
@@ -153,6 +158,17 @@ th.r,td.r{text-align:right}
   try { localStorage.setItem('yzt-off', '1'); } catch (e) {}
   $('selfNote').textContent = 'Visits from this browser are not counted, because you opened this dashboard here.';
 
+  let regionName = (cc) => cc;
+  try { const dn = new Intl.DisplayNames(['en'], { type: 'region' }); regionName = (cc) => { try { return dn.of(cc) || cc; } catch (e) { return cc; } }; } catch (e) {}
+  const ZONE_CC = { 'Asia/Kolkata': 'IN', 'Asia/Calcutta': 'IN', 'Asia/Dubai': 'AE', 'Asia/Singapore': 'SG', 'Europe/London': 'GB', 'Europe/Berlin': 'DE', 'Europe/Paris': 'FR', 'Europe/Amsterdam': 'NL', 'Australia/Sydney': 'AU', 'Asia/Tokyo': 'JP', 'America/Toronto': 'CA', 'America/Vancouver': 'CA', 'America/New_York': 'US', 'America/Chicago': 'US', 'America/Denver': 'US', 'America/Los_Angeles': 'US', 'America/Phoenix': 'US' };
+  /* tz column holds "Zone" or "Zone | City, Region, CC" */
+  const where = (tz) => {
+    const [zone, place] = String(tz || '').split(' | ');
+    if (place) { const p = place.split(', '); const cc = p.length > 1 ? p[p.length - 1] : ''; return { city: p[0] + (cc ? ', ' + cc : ''), country: cc ? regionName(cc) : 'Unknown' }; }
+    const cc = ZONE_CC[zone];
+    const real = zone && zone.includes('/') && !/^Etc\//.test(zone);
+    return { city: '', country: cc ? regionName(cc) : (real ? zone.split('/').pop().replace(/_/g, ' ') + ' area' : 'Unknown') };
+  };
   const PAGES = { home: 'Home', origin: 'The Origin', smytten: 'Smytten', swaas: 'Swaas', riot: 'Riot Games' };
   const SECTIONS = [['top', 'Intro'], ['hello', 'Hello'], ['works', 'Works'], ['contact', 'Contact (footer)'], ['about-me', 'Opened the About page']];
   const source = (r) => {
@@ -247,6 +263,9 @@ th.r,td.r{text-align:right}
       if (!v) { v = { sid: e.sid, vid: e.vid, t: e.t, device: e.device, ref: e.ref, pages: [], time: {}, depth: {}, sec: new Set(), clicks: [] }; sess.set(e.sid, v); }
       v.t = Math.min(v.t, e.t);
       if (e.ref && !v.ref) v.ref = e.ref;
+      const w = where(e.tz);
+      if (w.city && !v.city) v.city = w.city;
+      if (!v.country || (w.city && v.country !== w.country)) v.country = w.country;
       if (e.type === 'view') v.pages.push(e.page);
       if (e.type === 'leave') { v.time[e.page] = Math.max(v.time[e.page] || 0, +e.value || 0); }
       if (e.type === 'scroll' || e.type === 'leave') { const d = parseInt(e.type === 'scroll' ? e.value : e.label, 10) || 0; v.depth[e.page] = Math.max(v.depth[e.page] || 0, d); }
@@ -290,6 +309,10 @@ th.r,td.r{text-align:right}
     const count = (arr) => { const m = new Map(); arr.forEach((x) => m.set(x, (m.get(x) || 0) + 1)); return [...m.entries()].sort((a, b) => b[1] - a[1]); };
     bars($('clicks'), count(S.flatMap((v) => v.clicks).filter(Boolean)).slice(0, 10));
     bars($('sources'), count(S.map((v) => source(v.ref))).slice(0, 8), S.length, { pct: true });
+    const located = S.filter((v) => v.city);
+    bars($('cities'), count(located.map((v) => v.city)).slice(0, 10), located.length, { pct: true });
+    if (located.length < S.length && located.length) $('cities').append(h('p', { class: 'note', text: (S.length - located.length) + (S.length - located.length === 1 ? ' visit' : ' visits') + ' had no city (older visits, or the browser blocked the lookup).' }));
+    bars($('countries'), count(S.map((v) => v.country || 'Unknown')).slice(0, 10), S.length, { pct: true });
 
     /* pages */
     const prow = Object.keys(PAGES).map((p) => {
@@ -304,13 +327,13 @@ th.r,td.r{text-align:right}
     const sorted = S.sort((a, b) => b.t - a.t);
     $('more').hidden = sorted.length <= shown;
     const rec = sorted.slice(0, shown).map((v) => [
-      fmtTime(v.t), v.device || '–', source(v.ref),
+      fmtTime(v.t), v.city || v.country || '–', v.device || '–', source(v.ref),
       [...new Set(v.pages)].map((p) => PAGES[p] || p).join(' → ') || '–',
       dur(Object.values(v.time).reduce((a, b) => a + b, 0)),
       v.pages.includes('home') ? (v.depth.home || 0) + '%' : '–',
       v.clicks.length ? v.clicks.join(', ') : '–'
     ]);
-    table($('recent'), ['When', 'Device', 'Source', 'Pages', 'Time', 'Home scroll', 'Clicked'], rec, [4, 5]);
+    table($('recent'), ['When', 'Where', 'Device', 'Source', 'Pages', 'Time', 'Home scroll', 'Clicked'], rec, [5, 6]);
     $('recent').querySelectorAll('td:last-child').forEach((td) => { td.classList.add('clicks'); td.title = td.textContent; });
     if (!rec.length) $('recent').replaceChildren(h('p', { class: 'empty', text: 'No visits in this range yet' }));
   }
